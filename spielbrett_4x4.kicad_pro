@@ -834,8 +834,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "spielbrett.kicad_sch",
-        "name": "spielbrett",
+        "filename": "spielbrett_4x4.kicad_sch",
+        "name": "spielbrett_4x4",
         "uuid": "7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
       }
     ],
@@ -845,7 +845,7 @@
   "sheets": [
     [
       "7f60a0a4-340c-4ead-ba77-87e7787f9c6f",
-      "spielbrett"
+      "spielbrett_4x4"
     ]
   ],
   "text_variables": {},
