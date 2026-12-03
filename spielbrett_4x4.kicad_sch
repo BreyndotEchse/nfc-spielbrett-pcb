@@ -34004,7 +34004,7 @@
 				)
 			)
 		)
-		(property "Value" "AMS1117-3.3"
+		(property "Value" "AP2114H-3.3"
 			(at 298.45 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34025,7 +34025,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2114.pdf"
 			(at 298.45 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -34046,7 +34046,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C6186"
+		(property "LCSC" "C150716"
 			(at 298.45 57.15 0)
 			(hide yes)
 			(show_name no)

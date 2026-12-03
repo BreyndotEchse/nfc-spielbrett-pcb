@@ -3,6 +3,8 @@
   python studien.py coss          FET-Kapazitaet Cjo 10..60 pF, Transient-Raster C18/C20
   python studien.py mc [N]        Monte-Carlo (Toleranzen), alte (330p/47p) vs. neue (220p/DNP) Abstimmung
   python studien.py tag [Cjo]     Tag auf eigenem Feld + Tag auf Nachbarfeld, induktiv gekoppelt
+  python studien.py schalt        Umschalten Kanal 5 -> 6 bei aktivem Feld (Einschwingzeit)
+  python studien.py kette         Spannungsabfall VBUS ueber die Modulkette (Rechnung, keine SPICE)
 
 Laeuft parallel (ein ngspice-Prozess je Fall). Benoetigt numpy und ngspice_con.
 Ergebnisse 2026-12-03 (Cjo = Body-Kapazitaet bei 0 V, Coss(0 V) ~ 1,4 x Cjo):
@@ -131,6 +133,66 @@ def tag(cjo=25.0):
                   f"Nachbarspule {r['ioff']*1e3:4.1f} mApp")
 
 
+# ---------------------------------------------------------------- Umschalten
+def schalt(a_kan=5, b_kan=6, ts=100e-6, T=400e-6):
+    fet = a.fet_modell(25)
+    n = []
+    for z in a.netz(a_kan, "tran", fet, 220, 0):
+        if z.startswith(f"VS{a_kan} "):
+            z = f"VS{a_kan} sel{a_kan} 0 PWL(0 3.3 {ts} 3.3 {ts+20e-9} 0)"
+        if z.startswith(f"VS{b_kan} "):
+            z = f"VS{b_kan} sel{b_kan} 0 PWL(0 0 {ts} 0 {ts+20e-9} 3.3)"
+        n.append(z)
+    a.spice(n, ["option method=gear", f"tran 2n {T} 0 2n",
+                f"wrdata schalt.dat i(LC{a_kan}) i(LC{b_kan}) v(g{a_kan})-v(s{a_kan}) v(g{b_kan})-v(s{b_kan})"],
+            "schalt")
+    d = np.loadtxt(os.path.join(a.OUT, "schalt.dat"))
+    t, ia, ib, vga, vgb = d[:, 0], d[:, 1], d[:, 3], d[:, 5], d[:, 7]
+    per = 1 / 13.56e6
+
+    def huelle(x, t0):
+        m = (t >= t0 - per) & (t < t0 + per)
+        return (x[m].max() - x[m].min()) * 1e3
+    end = huelle(ib, T - 2e-6)
+    print(f"ANT_SEL{a_kan} -> 0, ANT_SEL{b_kan} -> 3,3 V bei t0; Endwert Spule {b_kan}: {end:.0f} mApp")
+    for dt in (0, 10, 20, 30, 40, 50, 60, 80, 100, 200):
+        t0 = ts + dt * 1e-6
+        i = np.searchsorted(t, t0)
+        print(f"t0+{dt:3d} us: I{a_kan} {huelle(ia, t0):4.0f}  I{b_kan} {huelle(ib, t0):4.0f} mApp "
+              f"({huelle(ib, t0)/end*100:3.0f} %)  Vgs{a_kan} {vga[i]:4.2f} V  Vgs{b_kan} {vgb[i]:4.2f} V")
+
+
+# ---------------------------------------------------------------- Modulkette
+R_VBUS = 0.046   # Ohm, VBUS J4:6 -> J2:1, 4 mm Ring ~374 mm + 6 Vias (aus PCB, 35 um Cu)
+R_VBUS_ALT = 0.237  # 0,8 mm Ring ~392 mm (bis 2026-12-03)
+R_GND = 0.02     # Ohm, GND-Rueckweg ueber Flaechen (Schaetzung)
+R_POGO = 0.04    # Ohm je Pogo-Kontakt (Annahme, Datenblatt pruefen)
+R_PTC = 0.5      # Ohm, F1 (Annahme)
+
+
+def _kette_nmax(r_hop, v0, v_min, alle=True, i_akt=0.175, i_ruhe=0.03):
+    best = 0
+    for n in range(1, 80):
+        i = [i_akt] * n if alle else [i_ruhe] * (n - 1) + [i_akt]
+        v = v0 - 2 * R_POGO * sum(i)                      # Einspeiseadapter
+        for k in range(1, n):
+            v -= r_hop * sum(i[k:])
+        if v - R_PTC * i[-1] >= v_min:
+            best = n
+    return best
+
+
+def kette():
+    r_ist = R_VBUS + R_GND + 2 * R_POGO
+    r_alt = R_VBUS_ALT + R_GND + 2 * R_POGO
+    print(f"Widerstand je Modul (VBUS + GND + 2 Pogo): {r_ist:.2f} Ohm; Strom je Modul 175 mA aktiv / 30 mA Ruhe")
+    print("max. Module bei 5,0 V Einspeisung an einem Ende (alle Felder an / nur eines an):")
+    for v_min, reg in ((4.5, "AMS1117, Dropout ~1,2 V"), (3.55, "AP2114H (aktuell)")):
+        for r, name in ((r_alt, "VBUS 0,8 mm (alt)"), (r_ist, "VBUS 4 mm (aktuell)")):
+            print(f"  {reg:24s} {name:21s}: {_kette_nmax(r, 5.0, v_min):2d} / "
+                  f"{_kette_nmax(r, 5.0, v_min, alle=False):2d}")
+
+
 # ---------------------------------------------------------------- Auswertungen
 def coss():
     cjos = (10, 20, 30, 40, 60)
@@ -168,6 +230,10 @@ if __name__ == "__main__":
         coss()
     elif arg and arg[0] == "mc":
         mc(int(arg[1]) if len(arg) > 1 else 40)
+    elif arg and arg[0] == "schalt":
+        schalt()
+    elif arg and arg[0] == "kette":
+        kette()
     elif arg and arg[0] == "tag":
         tag(float(arg[1]) if len(arg) > 1 else 25.0)
     else:
