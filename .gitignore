@@ -12,3 +12,4 @@ output/
 __pycache__/
 .history/
 .kicad-mcp/
+.~*.lock
