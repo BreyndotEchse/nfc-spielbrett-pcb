@@ -140,7 +140,12 @@ def sweep(fet, i_max=0.15):
               f"{ok[k][0]*1e3:4.0f} mA, {ok[k][1]*1e3:4.0f} mA")
 
 
-def transient(sel, fet, c18, c20, tvdd=3.3, rgs_fix=False, T=250e-6):
+def fet_modell(cjo):
+    """BSS138-Modell mit Body-Kapazitaet Cjo (pF bei 0 V); Cgd skaliert mit."""
+    return re.sub(r"Cjo=\S+", f"Cjo={cjo}p", FET_REAL)         .replace("Cgdmax=15p", f"Cgdmax={cjo*0.375:.2f}p").replace("Cgdmin=3p", f"Cgdmin={cjo*0.075:.2f}p")
+
+
+def transient(sel, fet, c18, c20, tvdd=3.3, rgs_fix=False, T=60e-6, leise=False, **kw):
     """Eingeschwungener Zustand (Gate-RC ~47 us): Messung ueber die letzten 3 us."""
     t0 = T - 3e-6
     aus = [i for i in (1, 6, 9, 12, 16) if i != sel]
@@ -155,8 +160,10 @@ def transient(sel, fet, c18, c20, tvdd=3.3, rgs_fix=False, T=250e-6):
                f"meas tran ioff{i} pp i(LC{i}) from={t0} to={T}",
                f"meas tran msrc{i} avg v(s{i}) from={t0} to={T}",
                f"meas tran mvgs{i} max vgs{i} from={t0} to={T}"]
-    out = spice(netz(sel, "tran", fet, c18, c20, tvdd=tvdd, rgs_fix=rgs_fix), st, f"tran_{sel}")
+    out = spice(netz(sel, "tran", fet, c18, c20, tvdd=tvdd, rgs_fix=rgs_fix, **kw), st, f"tran_{sel}")
     r = {k.lower(): float(v) for k, v in re.findall(r"^(\w+)\s+=\s+([-\d.eE+]+)", out, re.M)}
+    if leise:
+        return r
     print(f"Spule {sel}, C18/19={c18}p, C20/21={c20}p, TVDD={tvdd} V: I_TVDD {r['itv']*1e3:.0f} mA, "
           f"V(ANT_P-ANT_N) {r['vant']:.1f} Vpp, I_Spule {r['ion']*1e3:.0f} mApp")
     for i in aus:

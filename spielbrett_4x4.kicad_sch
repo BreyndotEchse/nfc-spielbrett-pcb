@@ -19597,7 +19597,7 @@
 				)
 			)
 		)
-		(property "Value" "330pF_C1"
+		(property "Value" "220pF_C1"
 			(at 519.43 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19639,7 +19639,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1664"
+		(property "LCSC" "C106210"
 			(at 519.43 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -21175,7 +21175,7 @@
 				)
 			)
 		)
-		(property "Value" "330pF_C1"
+		(property "Value" "220pF_C1"
 			(at 595.63 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21217,7 +21217,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1664"
+		(property "LCSC" "C106210"
 			(at 595.63 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -30702,7 +30702,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b98dde96-c009-4377-a12e-da43fd345722")
 		(property "Reference" "C21"
 			(at 176.53 128.27 0)
@@ -30714,7 +30714,7 @@
 				)
 			)
 		)
-		(property "Value" "47pF_C2"
+		(property "Value" "47pF_C2_DNP"
 			(at 176.53 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33136,7 +33136,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "e3483e21-24b6-4138-a0cb-022ac078d50a")
 		(property "Reference" "C20"
 			(at 138.43 128.27 0)
@@ -33148,7 +33148,7 @@
 				)
 			)
 		)
-		(property "Value" "47pF_C2"
+		(property "Value" "47pF_C2_DNP"
 			(at 138.43 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)

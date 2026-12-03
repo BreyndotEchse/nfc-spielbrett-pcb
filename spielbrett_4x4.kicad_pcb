@@ -43217,7 +43217,7 @@
 				)
 			)
 		)
-		(property "Value" "330pF_C1"
+		(property "Value" "220pF_C1"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -43263,7 +43263,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1664"
+		(property "LCSC" "C106210"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73594,7 +73594,7 @@
 				)
 			)
 		)
-		(property "Value" "47pF_C2"
+		(property "Value" "47pF_C2_DNP"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -73662,7 +73662,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.14058 0.51)
@@ -81023,7 +81023,7 @@
 				)
 			)
 		)
-		(property "Value" "330pF_C1"
+		(property "Value" "220pF_C1"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -81069,7 +81069,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1664"
+		(property "LCSC" "C106210"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91883,7 +91883,7 @@
 				)
 			)
 		)
-		(property "Value" "47pF_C2"
+		(property "Value" "47pF_C2_DNP"
 			(at 0 1.43 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -91951,7 +91951,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.14058 0.51)
