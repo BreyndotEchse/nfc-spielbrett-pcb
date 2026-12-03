@@ -19597,7 +19597,7 @@
 				)
 			)
 		)
-		(property "Value" "39pF_C1"
+		(property "Value" "330pF_C1"
 			(at 519.43 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19639,7 +19639,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107049"
+		(property "LCSC" "C1664"
 			(at 519.43 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -21175,7 +21175,7 @@
 				)
 			)
 		)
-		(property "Value" "39pF_C1"
+		(property "Value" "330pF_C1"
 			(at 595.63 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21217,7 +21217,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107049"
+		(property "LCSC" "C1664"
 			(at 595.63 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -30714,7 +30714,7 @@
 				)
 			)
 		)
-		(property "Value" "120pF_C2"
+		(property "Value" "47pF_C2"
 			(at 176.53 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30756,7 +30756,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107035"
+		(property "LCSC" "C1671"
 			(at 176.53 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -33148,7 +33148,7 @@
 				)
 			)
 		)
-		(property "Value" "120pF_C2"
+		(property "Value" "47pF_C2"
 			(at 138.43 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33190,7 +33190,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107035"
+		(property "LCSC" "C1671"
 			(at 138.43 132.08 0)
 			(hide yes)
 			(show_name no)
