@@ -595,11 +595,11 @@
     "netclass_patterns": [
       {
         "netclass": "Leistung",
-        "pattern": "+12V"
+        "pattern": "+VS"
       },
       {
         "netclass": "Leistung",
-        "pattern": "V12_JACK"
+        "pattern": "V_PD"
       },
       {
         "netclass": "Leistung",

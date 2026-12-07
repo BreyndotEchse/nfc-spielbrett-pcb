@@ -1,23 +1,25 @@
-"""Reihenkonnektor: Schaltplan, Projektdatei und Hohlstecker-Footprint erzeugen.
+"""Reihenkonnektor: Schaltplan, Projektdatei und USB-C-Footprint erzeugen.
 
   python tools/reihenkonnektor.py
 
 Der Reihenkonnektor sitzt links neben jeder Modulreihe. Die Reihenkonnektoren stapeln sich zu
 einer senkrechten Saeule (Master ganz unten). Jede Stufe
-  * reicht 12 V, GND und den RS485-Bus von unten (J2, Federn) nach oben (J3, Zielkontakte) weiter,
+  * reicht die Saeulenspannung +VS (9 V aus USB-C PD, 4,5 ... 17 V zulaessig), GND und den RS485-Bus von unten (J2, Federn) nach oben (J3, Zielkontakte) weiter,
   * erzeugt mit U1 (TPS563200, 3 A) 5 V fuer ihre Reihe (VBUS an J1),
   * schickt den Bus von unten in die Reihe (RS485_A/B) und nimmt die Rueckleitung der Reihe
     (RS485_A_RET/B_RET) als Bus fuer die naechste Stufe nach oben,
-  * kann optional ueber J4 (Hohlstecker 5,5/2,1, 12 V) einspeisen; D1 (Schottky) entkoppelt die
-    Buchse von der Saeule (Dioden-ODER, zwei Netzteile arbeiten nie gegeneinander).
+  * kann optional ueber J4 (USB-C) einspeisen: U2 (CH224A) handelt per Power Delivery 9 V aus (R5 6,8k),
+    Q1 (P-MOSFET) schaltet erst durch, wenn U2 ueber PG meldet, dass die 9 V anliegen (ein Netzteil ohne
+    PD bleibt mit seinen 5 V von der Saeule getrennt). D1 (Schottky) entkoppelt die Buchse von der Saeule
+    (Dioden-ODER, mehrere Netzteile arbeiten nie gegeneinander).
 Leere Reihe: Endkappe direkt auf J1. Busabschluss oben: eigene Abschlusskappe auf J3.
 
 Belegung der Saeule (Federseite J2, Pin k; Zielseite J3 Pin 7-k liegt auf gleicher Hoehe):
-  1 GND, 2 RS485_A, 3 RS485_B, 4 +12V, 5 +12V, 6 GND
+  1 GND, 2 RS485_A, 3 RS485_B, 4 +VS, 5 +VS, 6 GND
 Die Lagen entsprechen J2 eines Moduls (1 VBUS, 2 A, 3 B, 4 B_RET, 5 A_RET, 6 GND): Setzt man
 versehentlich ein Modul an einen Saeulenstecker, liegt GND auf seinem VBUS (Kurzschluss, PTC
-bzw. Wandler begrenzen) und 12 V nur auf den Rueckleitungen (SM712, 12 V Sperrspannung) --
-nie 12 V auf VBUS.
+bzw. Wandler begrenzen) und +VS nur auf den Rueckleitungen (SM712, 12 V Sperrspannung) --
+nie +VS auf VBUS.
 
 Schaltplan und Projekt muessen in KiCad geschlossen sein. Die Platine erzeugt danach
 tools/reihenkonnektor_pcb.py (mit KiCads Python).
@@ -34,8 +36,8 @@ SCH = PRJ / f"{NAME}.kicad_sch"
 PRO = PRJ / f"{NAME}.kicad_pro"
 SYMLIB = Path("C:/Program Files/KiCad/10.0/share/kicad/symbols")
 LIBFP = PRJ / "lib/spielbrett.pretty"
-JACK_SRC = Path(__file__).resolve().parent / "teile/DC-IN-TH_DC-005-A200.kicad_mod"
-JACK_STEP = Path(__file__).resolve().parent / "teile/DC-IN-TH_DC-005-A200.step"
+USBC_SRC = Path(__file__).resolve().parent / "teile/TYPE-C-6P_C456012.kicad_mod"
+USBC_STEP = Path(__file__).resolve().parent / "teile/TYPE-C-6P_C456012.step"
 
 PH = ("spielbrett:HC-CX-PH254-1x6PW-4050B-E", "C56314391", "HC-CX-PH254-1x6PW-4050B-E")
 FH = ("spielbrett:HC-CX-FH254-1x6PW-4040B-E", "C56314419", "HC-CX-FH254-1x6PW-4040B-E")
@@ -46,23 +48,38 @@ TEILE = [
     ("J1", "Connector_Generic:Conn_01x06", "Reihe_O_Feder", *PH, (60, 50),
      {"1": "VBUS", "2": "RS485_A", "3": "RS485_B", "4": "RS485_B_RET", "5": "RS485_A_RET", "6": "GND"}),
     ("J2", "Connector_Generic:Conn_01x06", "Saeule_U_Feder", *PH, (60, 90),
-     {"1": "GND", "2": "RS485_A", "3": "RS485_B", "4": "+12V", "5": "+12V", "6": "GND"}),
+     {"1": "GND", "2": "RS485_A", "3": "RS485_B", "4": "+VS", "5": "+VS", "6": "GND"}),
     ("J3", "Connector_Generic:Conn_01x06", "Saeule_O_Ziel", *FH, (60, 130),
-     {"1": "GND", "2": "+12V", "3": "+12V", "4": "RS485_B_RET", "5": "RS485_A_RET", "6": "GND"}),
-    ("J4", "Connector:Barrel_Jack_Switch", "DC-005-A200", "spielbrett:DC-005-A200", "C720557", "DC-005-A200",
-     (60, 170), {"1": "V12_JACK", "2": "GND", "3": "GND"}),
-    ("D1", "Device:D_Schottky", "B540C", "Diode_SMD:D_SMC", "C72264", "B540C-13-F", (110, 170),
-     {"1": "+12V", "2": "V12_JACK"}),
-    ("D2", "Device:D_TVS", "SMAJ12A", "Diode_SMD:D_SMA", "C353488", "SMAJ12A", (140, 170),
-     {"1": "+12V", "2": "GND"}),
+     {"1": "GND", "2": "+VS", "3": "+VS", "4": "RS485_B_RET", "5": "RS485_A_RET", "6": "GND"}),
+    # Optionale Einspeisung USB-C PD (Gruppe "USB-PD-Einspeisung"): U2 handelt 9 V aus, Q1 schaltet erst
+    # durch, wenn PG meldet, dass die 9 V anliegen; D1 entkoppelt von der Saeule (Dioden-ODER)
+    ("J4", "Connector:USB_C_Receptacle_PowerOnly_6P", "USB-C_PD", "spielbrett:USB-C_6P_C456012", "C456012",
+     "TYPE-C 6P", (60, 175), {"A9": "VBUS_USB", "B9": "VBUS_USB", "A12": "GND", "B12": "GND", "A5": "CC1",
+                                 "B5": "CC2", "SH": "GND"}),
+    ("U2", "Interface_USB:CH224K", "CH224A", "Package_SO:SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm", "C42459160",
+     "CH224A", (110, 175), {"VDD": "VBUS_USB", "VBUS": "VBUS_USB", "CC1": "CC1", "CC2": "CC2", "CFG1": "CFG1",
+                            "PG": "PG", "GND": "GND"}),
+    ("R5", "Device:R", "6.8k", R0603, "C23212", "0603WAF6801T5E", (135, 185), {"1": "CFG1", "2": "GND"}),
+    ("C9", "Device:C", "1uF_50V", C0603, "C15849", "CL10A105KB8NNNC", (90, 195), {"1": "VBUS_USB", "2": "GND"}),
+    ("C10", "Device:C", "10uF_25V", C0805, "C15850", "CL21A106KAYNNNE", (100, 195), {"1": "VBUS_USB", "2": "GND"}),
+    ("Q1", "Transistor_FET:FDS9435A", "AO4407A", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C16072", "AO4407A",
+     (175, 175), {"1": "VBUS_USB", "2": "VBUS_USB", "3": "VBUS_USB", "4": "PD_GATE",
+                  "5": "V_PD", "6": "V_PD", "7": "V_PD", "8": "V_PD"}),
+    ("R6", "Device:R", "100k", R0603, "C25803", "0603WAF1003T5E", (155, 195), {"1": "VBUS_USB", "2": "PD_GATE"}),
+    ("C11", "Device:C", "10nF", C0603, "C57112", "0603B103K500NT", (145, 195), {"1": "VBUS_USB", "2": "PD_GATE"}),
+    ("R7", "Device:R", "47k", R0603, "C25819", "0603WAF4702T5E", (165, 195), {"1": "PD_GATE", "2": "PG"}),
+    ("D1", "Device:D_Schottky", "B540C", "Diode_SMD:D_SMC", "C72264", "B540C-13-F", (205, 175),
+     {"1": "+VS", "2": "V_PD"}),
+    ("D2", "Device:D_TVS", "SMAJ12A", "Diode_SMD:D_SMA", "C353488", "SMAJ12A", (235, 175),
+     {"1": "+VS", "2": "GND"}),
     ("C8", "Device:C_Polarized", "47uF_25V", "Capacitor_SMD:CP_Elec_6.3x5.4", "C176679", "VES470M1ETR-0605",
-     (165, 170), {"1": "+12V", "2": "GND"}),
+     (255, 175), {"1": "+VS", "2": "GND"}),
     ("U1", "Regulator_Switching:TPS563200", "TPS563200", "Package_TO_SOT_SMD:SOT-23-6", "C97253",
-     "TPS563200DDCR", (130, 60), {"VIN": "+12V", "GND": "GND", "SW": "SW", "VBST": "BST", "EN": "EN", "VFB": "FB"}),
-    ("C1", "Device:C", "10uF_25V", C0805, "C15850", "CL21A106KAYNNNE", (100, 95), {"1": "+12V", "2": "GND"}),
-    ("C2", "Device:C", "10uF_25V", C0805, "C15850", "CL21A106KAYNNNE", (112, 95), {"1": "+12V", "2": "GND"}),
-    ("C3", "Device:C", "100nF", C0603, "C14663", "CC0603KRX7R9BB104", (124, 95), {"1": "+12V", "2": "GND"}),
-    ("R3", "Device:R", "100k", R0603, "C25803", "0603WAF1003T5E", (136, 95), {"1": "+12V", "2": "EN"}),
+     "TPS563200DDCR", (130, 60), {"VIN": "+VS", "GND": "GND", "SW": "SW", "VBST": "BST", "EN": "EN", "VFB": "FB"}),
+    ("C1", "Device:C", "10uF_25V", C0805, "C15850", "CL21A106KAYNNNE", (100, 95), {"1": "+VS", "2": "GND"}),
+    ("C2", "Device:C", "10uF_25V", C0805, "C15850", "CL21A106KAYNNNE", (112, 95), {"1": "+VS", "2": "GND"}),
+    ("C3", "Device:C", "100nF", C0603, "C14663", "CC0603KRX7R9BB104", (124, 95), {"1": "+VS", "2": "GND"}),
+    ("R3", "Device:R", "100k", R0603, "C25803", "0603WAF1003T5E", (136, 95), {"1": "+VS", "2": "EN"}),
     ("C4", "Device:C", "100nF", C0603, "C14663", "CC0603KRX7R9BB104", (170, 40), {"1": "BST", "2": "SW"}),
     ("L1", "Device:L", "3.3uH", "spielbrett:L_Sumida_0530CDMCCDS", "C2453587", "0530CDMCCDS-3R3MC",
      (185, 60), {"1": "SW", "2": "VBUS"}),
@@ -80,8 +97,9 @@ TEILE = [
      {"1": "RS485_A", "2": "RS485_B", "3": "GND"}),
     ("D5", "Power_Protection:NUP2105L", "SM712", "Package_TO_SOT_SMD:SOT-23", "C521963", "SM712", (140, 130),
      {"1": "RS485_A_RET", "2": "RS485_B_RET", "3": "GND"}),
-    ("#FLG01", "power:PWR_FLAG", "PWR_FLAG", "", "", "", (200, 165), {"1": "+12V"}),
-    ("#FLG02", "power:PWR_FLAG", "PWR_FLAG", "", "", "", (220, 165), {"1": "GND"}),
+    ("#FLG01", "power:PWR_FLAG", "PWR_FLAG", "", "", "", (240, 135), {"1": "+VS"}),
+    ("#FLG02", "power:PWR_FLAG", "PWR_FLAG", "", "", "", (260, 135), {"1": "GND"}),
+    ("#FLG03", "power:PWR_FLAG", "PWR_FLAG", "", "", "", (80, 160), {"1": "VBUS_USB"}),
 ]
 
 
@@ -160,7 +178,7 @@ def schaltplan(root):
         power = ref.startswith("#")
         t = (f'\t(symbol\n\t\t(lib_id "{lib_id}")\n\t\t(at {sx:g} {sy:g} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n'
              f'\t\t(exclude_from_sim no)\n\t\t(in_bom {"no" if power else "yes"})\n\t\t(on_board {"no" if power else "yes"})\n'
-             f'\t\t(in_pos_files {"no" if power else "yes"})\n\t\t(dnp no)\n\t\t(uuid "{u()}")\n')
+             f'\t\t(in_pos_files {"no" if power else "yes"})\n\t\t(dnp no)\n\t\t(uuid "{uuid.uuid5(uuid.UUID(root), ref)}")\n')
         t += prop("Reference", ref, sx, sy - 12, hide=power)
         t += prop("Value", val, sx, sy + 14, hide=power)
         t += prop("Footprint", fp, sx, sy, hide=True)
@@ -188,8 +206,8 @@ def schaltplan(root):
     head = (f'(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n'
             f'\t(uuid "{root}")\n\t(paper "A3")\n\t(title_block\n\t\t(title "Reihenkonnektor")\n'
             f'\t\t(date "2026-12-03")\n\t\t(rev "v0.1")\n'
-            f'\t\t(comment 1 "Saeule 12 V (J2 unten Federn, J3 oben Ziel), Buck 12->5 V 3 A fuer die Reihe (J1)")\n'
-            f'\t\t(comment 2 "Optionale Einspeisung J4 (12 V) ueber D1 auf die Saeule")\n'
+            f'\t\t(comment 1 "Saeule +VS 9 V (J2 unten Federn, J3 oben Ziel), Buck auf 5 V 3 A fuer die Reihe (J1)")\n'
+            f'\t\t(comment 2 "Optionale Einspeisung J4 USB-C PD 9 V (U2 CH224A, Q1 per PG) ueber D1 auf die Saeule")\n'
             f'\t\t(comment 3 "Erzeugt von tools/reihenkonnektor.py")\n\t)\n\t(lib_symbols\n')
     lib_txt = "".join("\t\t" + b.replace("\n", "\n\t\t") + "\n" for b in libs.values())
     tail = '\t(sheet_instances\n\t\t(path "/"\n\t\t\t(page "1")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n'
@@ -197,39 +215,43 @@ def schaltplan(root):
 
 
 def projekt(root):
-    p = json.loads((PRJ / "spielbrett_4x4.kicad_pro").read_text(encoding="utf-8"))
+    """Projektdatei: vorhandene behalten und nur Blatt/Netzklassen-Muster setzen (sonst Vorlage 4x4)."""
+    vorhanden = PRO.exists()
+    p = json.loads((PRO if vorhanden else PRJ / "spielbrett_4x4.kicad_pro").read_text(encoding="utf-8"))
     p["meta"]["filename"] = f"{NAME}.kicad_pro"
     p["schematic"]["top_level_sheets"] = [{"filename": f"{NAME}.kicad_sch", "name": NAME, "uuid": root}]
     p["sheets"] = [[root, "Root"]]
     ns = p["net_settings"]
-    vers = next(c for c in ns["classes"] if c["name"] == "Versorgung")
-    leistung = dict(vers, name="Leistung", track_width=1.5, priority=0)
-    ns["classes"] = [c for c in ns["classes"] if c["name"] in ("Default", "RS485", "Versorgung")] + [leistung]
+    if not vorhanden:
+        vers = next(c for c in ns["classes"] if c["name"] == "Versorgung")
+        leistung = dict(vers, name="Leistung", track_width=1.5, priority=0)
+        ns["classes"] = [c for c in ns["classes"] if c["name"] in ("Default", "RS485", "Versorgung")] + [leistung]
+        p.pop("boards", None)
     ns["netclass_patterns"] = (
-        [{"netclass": "Leistung", "pattern": n} for n in ("+12V", "V12_JACK", "VBUS", "SW")]
+        [{"netclass": "Leistung", "pattern": n} for n in ("+VS", "V_PD", "VBUS", "SW")]
         + [{"netclass": "Versorgung", "pattern": "GND"}]
         + [{"netclass": "RS485", "pattern": n} for n in ("RS485_A", "RS485_B", "RS485_A_RET", "RS485_B_RET")])
-    for k in ("boards",):
-        p.pop(k, None)
-    PRO.write_text(json.dumps(p, indent=2) + "\n", encoding="utf-8")
+    PRO.write_bytes((json.dumps(p, indent=2) + "\n").encode("utf-8"))    # LF wie KiCad
 
 
-def buchse():
-    """Hohlstecker-Footprint (EasyEDA-Vorlage) mit Courtyard und 3D-Modell in die Projektbibliothek."""
-    s = JACK_SRC.read_text(encoding="utf-8")
-    s = s.replace("easyeda2kicad:DC-IN-TH_DC-005-A200", "DC-005-A200")
-    s = s.replace("value DC-IN-TH_DC-005-A200", "value DC-005-A200")
-    s = re.sub(r'\(model "[^"]*"', '(model "${KIPRJMOD}/lib/3d/DC-005-A200.step"', s)
-    s = s.replace(".wrl", ".step")
-    # STEP-Modell ist um seinen Mittelpunkt gezeichnet, Oeffnung nach +x -> drehen und auf den
-    # Koerper des Footprints schieben (Silk: x -10,5 ... 3,5, y -6,83 ... 2,17)
-    s = s.replace("(offset (xyz 0.000 0.000 0.000))", "(offset (xyz -3.5 2.33 0))")
-    s = s.replace("(rotate (xyz 0 0 0))", "(rotate (xyz 0 0 180))")
+def usbc():
+    """USB-C-Footprint (EasyEDA-Vorlage SHOU HAN TYPE-C 6P) mit Courtyard und 3D-Modell in die Projektbibliothek.
+
+    Oeffnung zeigt nach +y (Vorderkante Koerper y 4,63), Pads hinten bei y -2,03."""
+    s = USBC_SRC.read_text(encoding="utf-8")
+    s = s.replace("easyeda2kicad:TYPE-C-SMD_TYPE-C-6P_1", "USB-C_6P_C456012")
+    s = s.replace("value TYPE-C-SMD_TYPE-C-6P_1", "value USB-C_6P_C456012")
+    s = s.replace("(pad 7 thru_hole", "(pad SH thru_hole")      # Schirm wie im Symbol (Pin SH)
+    s = "".join(z for z in s.splitlines(keepends=True) if "F.SilkS" not in z or "fp_text" in z)   # Silk ragt sonst ueber die Kante
+    s = re.sub(r'\(model "[^"]*"', '(model "${KIPRJMOD}/lib/3d/USB-C_6P_C456012.step"', s)
+    # STEP-Koerper liegt 2 mm zu weit hinten: nach vorn schieben (per Rendering mit dem Umriss abgeglichen)
+    s = s.replace("(offset (xyz 0.000 0.000 0.000))", "(offset (xyz 0 -2.0 0))")
+    s = re.sub(r"\t\(fp_line [^\n]*F\.CrtYd[^\n]*\n", "", s)
     crt = "".join(f"\t(fp_line (start {a} {b}) (end {c} {d}) (layer F.CrtYd) (width 0.05))\n" for a, b, c, d in (
-        (-10.75, -7.1, 4.0, -7.1), (4.0, -7.1, 4.0, 4.6), (4.0, 4.6, -10.75, 4.6), (-10.75, 4.6, -10.75, -7.1)))
+        (-4.95, -2.9, 4.95, -2.9), (4.95, -2.9, 4.95, 4.9), (4.95, 4.9, -4.95, 4.9), (-4.95, 4.9, -4.95, -2.9)))
     s = s.replace("\t(model", crt + "\t(model", 1)
-    (LIBFP / "DC-005-A200.kicad_mod").write_text(s, encoding="utf-8")
-    shutil.copyfile(JACK_STEP, PRJ / "lib/3d/DC-005-A200.step")
+    (LIBFP / "USB-C_6P_C456012.kicad_mod").write_text(s, encoding="utf-8")
+    shutil.copyfile(USBC_STEP, PRJ / "lib/3d/USB-C_6P_C456012.step")
 
 
 def main():
@@ -238,10 +260,10 @@ def main():
         if lck.exists():
             raise SystemExit(f"{f.name} ist in KiCad offen ({lck.name}) -- bitte schliessen")
     root = re.search(r'\(uuid "([0-9a-f-]{36})"', SCH.read_text(encoding="utf-8")).group(1) if SCH.exists() else u()
-    buchse()
+    usbc()
     SCH.write_bytes(schaltplan(root).replace("\n", "\r\n").encode("utf-8"))
     projekt(root)
-    print(f"{SCH.name}, {PRO.name}, lib/spielbrett.pretty/DC-005-A200.kicad_mod geschrieben")
+    print(f"{SCH.name}, {PRO.name}, lib/spielbrett.pretty/USB-C_6P_C456012.kicad_mod geschrieben")
 
 
 if __name__ == "__main__":
