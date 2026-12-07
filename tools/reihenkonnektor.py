@@ -66,7 +66,7 @@ TEILE = [
      (175, 175), {"1": "VBUS_USB", "2": "VBUS_USB", "3": "VBUS_USB", "4": "PD_GATE",
                   "5": "V_PD", "6": "V_PD", "7": "V_PD", "8": "V_PD"}),
     ("R6", "Device:R", "100k", R0603, "C25803", "0603WAF1003T5E", (155, 195), {"1": "VBUS_USB", "2": "PD_GATE"}),
-    ("C11", "Device:C", "10nF", C0603, "C57112", "0603B103K500NT", (145, 195), {"1": "VBUS_USB", "2": "PD_GATE"}),
+    ("C11", "Device:C", "10nF", C0603, "C1589", "CL10B103KB8NNNC", (145, 195), {"1": "VBUS_USB", "2": "PD_GATE"}),
     ("R7", "Device:R", "47k", R0603, "C25819", "0603WAF4702T5E", (165, 195), {"1": "PD_GATE", "2": "PG"}),
     ("D1", "Device:D_Schottky", "B540C", "Diode_SMD:D_SMC", "C72264", "B540C-13-F", (205, 175),
      {"1": "+VS", "2": "V_PD"}),

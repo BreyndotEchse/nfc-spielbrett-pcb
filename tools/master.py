@@ -78,7 +78,7 @@ TEILE = [
      (160, 120), {"1": "VBUS_USB", "2": "VBUS_USB", "3": "VBUS_USB", "4": "PD_GATE",
                   "5": "V_PD", "6": "V_PD", "7": "V_PD", "8": "V_PD"}),
     r("R6", "100k", "C25803", "0603WAF1003T5E", (140, 140), "VBUS_USB", "PD_GATE"),
-    c("C11", "10nF", C0603, "C57112", "0603B103K500NT", (130, 140), "VBUS_USB", "PD_GATE"),
+    c("C11", "10nF", C0603, "C1589", "CL10B103KB8NNNC", (130, 140), "VBUS_USB", "PD_GATE"),
     r("R7", "47k", "C25819", "0603WAF4702T5E", (150, 140), "PD_GATE", "PG"),
     ("D1", "Device:D_Schottky", "B540C", "Diode_SMD:D_SMC", "C72264", "B540C-13-F", (190, 120),
      {"1": "+VS", "2": "V_PD"}),

@@ -7746,7 +7746,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" "C1589"
 			(at 129.54 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -7757,7 +7757,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603B103K500NT"
+		(property "MPN" "CL10B103KB8NNNC"
 			(at 129.54 139.7 0)
 			(hide yes)
 			(show_name no)

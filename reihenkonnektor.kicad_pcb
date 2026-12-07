@@ -5637,7 +5637,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C57112"
+		(property "LCSC" "C1589"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5649,7 +5649,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603B103K500NT"
+		(property "MPN" "CL10B103KB8NNNC"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
