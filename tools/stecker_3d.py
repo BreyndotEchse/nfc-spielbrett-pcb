@@ -38,16 +38,18 @@ def x_cyl(d, x0, x1, y, z):
 
 
 def model(g):
-    yc = -(PINS - 1) * PITCH / 2
+    pins = g.get("pins", PINS)
+    yc = -(pins - 1) * PITCH / 2
+    back_len = BACK_LEN - (PINS - pins) * PITCH
     face, back = g["face"], g["back"]
     # Kontaktteil: Langloch in der y-z-Ebene, um FRONT nach -x extrudiert
     plane = Plane(origin=(face - FRONT, yc, ZC), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
     body = extrude(plane * SlotOverall(g["length"], H), amount=FRONT)
-    body += Pos((back + face - FRONT) / 2, yc, ZC) * Box(face - FRONT - back, BACK_LEN, H)
+    body += Pos((back + face - FRONT) / 2, yc, ZC) * Box(face - FRONT - back, back_len, H)
     if g["ears"]:
         for m in (-1, 1):
-            ear_w = (g["ears"] - BACK_LEN) / 2
-            ear = Pos(back + 0.5, yc + m * (BACK_LEN / 2 + ear_w / 2), ZC) * Box(1.0, ear_w, H - 1.0)
+            ear_w = (g["ears"] - back_len) / 2
+            ear = Pos(back + 0.5, yc + m * (back_len / 2 + ear_w / 2), ZC) * Box(1.0, ear_w, H - 1.0)
             body += ear
             body -= x_cyl(1.5, back - 0.1, back + 1.1, yc + m * g["ear_holes"] / 2, ZC)
     magnets = []
@@ -55,7 +57,7 @@ def model(g):
         body -= x_cyl(3.0, face - 1.0, face + 0.1, yc + m * g["magnets"] / 2, ZC)
         magnets.append(x_cyl(3.0, face - 1.0, face - 0.05, yc + m * g["magnets"] / 2, ZC))
     metal = []
-    for i in range(PINS):
+    for i in range(pins):
         y = -i * PITCH
         if g["tip"]:
             metal.append(x_cyl(1.0, face - 0.5, g["tip"] - 0.5, y, ZC))

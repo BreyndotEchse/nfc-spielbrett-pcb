@@ -1,0 +1,7 @@
+(version 1)
+(rule "SK6812MINI-E: Pads am eigenen Ausschnitt (JLC gefraeste Kante >= 0,2 mm)"
+  (condition "A.memberOfFootprint('D1??')")
+  (constraint edge_clearance (min 0.24mm)))
+(rule "SOT-563 U8: Pad-Abstand 0,15 mm (JLC >= 0,1 mm)"
+  (condition "A.memberOfFootprint('U8') && B.memberOfFootprint('U8')")
+  (constraint clearance (min 0.15mm)))

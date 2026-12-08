@@ -48,6 +48,11 @@ FOOTPRINTS = {
                                     ears=None, ear_holes=None, magnets=18.62),
     "HC-CX-FH254-1x6PW-4040B": dict(kind="Ziel", back=1.65, face=5.65, tip=None, length=24.66,
                                     ears=None, ear_holes=None, magnets=18.62),
+    # 5-polig fuer die Addon-Anschluesse des Spielerbretts (Datenblatt HC-CX-FH254-1x5PW-4040B-E)
+    "HC-CX-PH254-1x5PW-4050B-E": dict(kind="Feder", pins=5, back=1.65, face=5.65, tip=6.65, length=20.08,
+                                      ears=25.94, ear_holes=22.98, magnets=16.08),
+    "HC-CX-FH254-1x5PW-4040B-E": dict(kind="Ziel", pins=5, back=1.65, face=5.65, tip=None, length=20.08,
+                                      ears=25.94, ear_holes=22.98, magnets=16.08),
 }
 
 # Variante -> (J2 Ost/Feder, J4 West/Ziel): (Footprint, MPN, LCSC)
@@ -102,12 +107,13 @@ def _text(kind, txt, x, y, layer, rot=0, hide=False, size=1.0):
 
 def footprint(name, g):
     _UID.update(name=name, n=0)
-    yc =(PINS - 1) * PITCH / 2
+    pins = g.get("pins", PINS)
+    yc = (pins - 1) * PITCH / 2
     half = g["length"] / 2
     half_c = (g["ears"] or g["length"]) / 2
     front = g["tip"] or g["face"]
     s = f'(footprint "{name}"\n\t(version 20240108)\n\t(generator "spielbrett_stecker_py")\n\t(layer "F.Cu")\n'
-    s += (f'\t(descr "{g["kind"]}seite, gewinkelt, 1x{PINS} Raster 2,54 mm, magnetisch (Hong Cheng {name}). '
+    s += (f'\t(descr "{g["kind"]}seite, gewinkelt, 1x{pins} Raster 2,54 mm, magnetisch (Hong Cheng {name}). '
           f'Ursprung Pin 1, Kontaktseite +x, Kontaktflaeche {_f(g["face"])} mm vor der Lochreihe. '
           f'Erzeugt von tools/stecker.py")\n')
     s += '\t(tags "pogo magnetic connector right angle edge")\n'
@@ -126,7 +132,7 @@ def footprint(name, g):
             s += _line(g["back"] + 1.0, yc + m * g["ear_holes"] / 2 - 0.75,
                        g["back"] + 1.0, yc + m * g["ear_holes"] / 2 + 0.75, "F.Fab")
     if g["tip"]:
-        for i in range(PINS):
+        for i in range(pins):
             s += _line(g["face"], i * PITCH, g["tip"], i * PITCH, "F.Fab", 0.2)
     # Kontaktflaeche als Kantenmarke (Dwgs.User): soll 1,5 mm vor der Platinenkante liegen
     s += _line(g["face"], yc - half, g["face"], yc + half, "Dwgs.User", 0.15)
@@ -134,7 +140,7 @@ def footprint(name, g):
     s += _line(-1.3, -0.9, -1.3, 0.9, "F.SilkS", 0.15)
     # Courtyard
     s += _rect(-1.25, yc - half_c - 0.25, front + 0.25, yc + half_c + 0.25, "F.CrtYd", 0.05)
-    for i in range(PINS):
+    for i in range(pins):
         shape = "rect" if i == 0 else "circle"
         s += (f'\t(pad "{i + 1}" thru_hole {shape} (at 0 {_f(i * PITCH)}) (size 1.7 1.7) (drill 1) '
               f'(layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid "{_uid()}"))\n')
