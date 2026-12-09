@@ -12063,6 +12063,10 @@
 		(uuid "e6dceaf0-769d-4497-a057-cfd2e01a331f")
 	)
 	(no_connect
+		(at 534.67 538.48)
+		(uuid "e9b81b97-aa66-4686-ae53-938cd0396541")
+	)
+	(no_connect
 		(at 763.27 447.04)
 		(uuid "f1e87c2b-edf7-4926-b392-bac26a1adf5b")
 	)
@@ -17182,7 +17186,7 @@
 			)
 		)
 	)
-	(global_label "VBAT_ADC"
+	(global_label "BTN_SENSE"
 		(shape bidirectional)
 		(at 763.27 467.36 180)
 		(effects
@@ -19844,7 +19848,7 @@
 			)
 		)
 	)
-	(global_label "LED_DATA"
+	(global_label "SR_LATCH"
 		(shape bidirectional)
 		(at 786.13 495.3 0)
 		(effects
@@ -26994,7 +26998,7 @@
 			)
 		)
 	)
-	(global_label "SR_LATCH"
+	(global_label "LED_DATA"
 		(shape bidirectional)
 		(at 786.13 492.76 0)
 		(effects
@@ -28468,10 +28472,6 @@
 			)
 		)
 	)
-	(no_connect
-		(at 534.67 538.48)
-		(uuid "e9b81b97-aa66-4686-ae53-938cd0396541")
-	)
 	(global_label "SRC13"
 		(shape bidirectional)
 		(at 379.73 209.55 0)
@@ -29704,7 +29704,7 @@
 			)
 		)
 	)
-	(global_label "BTN_SENSE"
+	(global_label "VBAT_ADC"
 		(shape bidirectional)
 		(at 763.27 469.9 180)
 		(effects
@@ -36045,7 +36045,7 @@
 				)
 			)
 		)
-		(property "Value" "LED_rot"
+		(property "Value" "XL-1606SURC"
 			(at 435.61 424.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36055,7 +36055,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "spielbrett:LED_Side_XL-1606SURC"
 			(at 435.61 410.21 0)
 			(hide yes)
 			(show_name no)
@@ -36088,7 +36088,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C965860"
 			(at 435.61 410.21 0)
 			(hide yes)
 			(show_name no)
