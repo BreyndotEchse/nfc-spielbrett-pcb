@@ -19,7 +19,7 @@ rechts sind fuer ihn vertauscht):
     D101-D110 Lebensleiste (KiCad rechts -> links = Spielersicht links -> rechts),
     D111-D120 Manaleiste (oben -> unten), D121-D136 Feld-LEDs in Schlangenlinie ab Feld unten links
     (KiCad), je Kachel 7 mm von der unteren und linken Kachelkante (KiCad) = Spielersicht unten rechts.
-  * Addon-Anschluesse: J6 KiCad links (Spielersicht rechts), J7 oben, J8 unten; Lochreihe 3,9 mm von der Kante.
+  * Addon-Anschluesse: J6 KiCad links (Spielersicht rechts), J7 oben; Lochreihe 3,9 mm von der Kante.
   * Kleinteile werden um ihre Zielposition herum an die erste freie Stelle gesetzt (keine Ueberlappung
     mit Bauteilen, Leiterbahnen, Vias, Ausschnitten).
 """
@@ -42,7 +42,7 @@ SYS_FP = KICAD / "share/kicad/footprints"
 PRJ_FP = {"spielbrett": PRJ / "lib/spielbrett.pretty"}
 
 ALT = (30.25, 30.25, 226.75, 226.75)              # Umriss 4x4
-X0, Y0, X1, Y1 = 16.25, 16.25, 243.35, 226.75     # neuer Umriss (rechts an der Antennengrenze von U19)
+X0, Y0, X1, Y1 = 13.25, 13.25, 243.35, 226.75     # Umriss: oben/links 3 mm Platz fuer J6/J7, rechts Antennengrenze U19
 EDGE_TO_PIN = 3.9
 LEISTE = 24.25                                     # LED-Mitte in den Leisten (8 mm von der Aussenkante)
 TEILUNG = (ALT[2] - ALT[0]) / 10
@@ -55,18 +55,17 @@ UX, UY = X1 - 5.6, Y1 - 7.0
 
 # feste Positionen (x, y, Drehung)
 FEST = {
-    "J1": (X1 - 3.65 + 1.3, 60.0, 90),            # Oeffnung nach +x, Vorderkante 1,3 mm ueber der Kante
+    "J1": (X1 - 3.65 + 1.3, 195.0, 90),            # Oeffnung nach +x, Vorderkante 1,3 mm ueber der Kante
     "U19": (UX, UY, -90),                          # Antenne nach +x
     "SW1": (X1 - 2.07, 152.0, -90),                # drueckt nach +x
     "J6": (X0 + EDGE_TO_PIN, 128.5 + 2 * 2.54, 180),
     "J7": (128.5 - 2 * 2.54, Y0 + EDGE_TO_PIN, 90),
-    "J8": (110.5 + 2 * 2.54, Y1 - EDGE_TO_PIN, -90),
 }
 # Zielpositionen fuer die freie Platzierung (x, y, Drehung)
 ZIEL = {
     "U9": (236, 26, 0), "C32": (240, 26, 90), "R40": (232, 24, 0), "Q5": (236, 33, 0), "R29": (240, 33, 90),
     "Q6": (236, 38, 0), "C31": (231, 30, 90),
-    "U5": (236, 60, 0), "R14": (232, 56, 90), "R15": (232, 64, 90), "D5": (237, 67, 0), "C24": (232, 69, 90),
+    "U5": (232.56, 192.55, 0), "R14": (231.97, 196.5, 180), "R15": (231.97, 195, 180), "D5": (233.45, 200.7, 180), "C24": (232, 69, 90),
     "U6": (236, 79, 0), "R16": (231, 75, 90), "R17": (231, 79, 90), "R18": (231, 84, 90), "D6": (235, 86, 0),
     "C25": (241, 85, 90),
     "U7": (232, 92, 0), "R19": (236, 91, 90), "C26": (239, 91, 90), "R20": (242, 91, 90), "Q1": (238, 96, 0),
@@ -84,9 +83,8 @@ ZIEL = {
     # 74HC595 in den Luecken der Manaleiste, nahe den alten STM32-Stichleitungen
     "U12": (LEISTE, 167.8, 0), "U10": (LEISTE, 187.5, 0), "U11": (LEISTE, 207.2, 0),
     "C38": (18.6, 164.5, 90), "C36": (18.6, 184.2, 90), "C37": (18.6, 203.9, 90),
-    "U16": (27, 128.5, 90), "U13": (27, 147, 90), "R37": (27, 151, 90), "C39": (27, 154, 90),
-    "U17": (128.5, 27, 0), "U14": (147, 27, 0), "R38": (151, 27, 0), "C40": (154, 27, 0),
-    "U18": (121.5, 214, 0), "U15": (127, 214, 0), "R39": (130, 209, 90), "C41": (124, 209, 90),
+    "U16": (19.9, 113.16, 0), "U13": (17.1, 107.86, 90), "R37": (19.55, 108.2, 90), "C39": (16.32, 110.7, 180),
+    "U17": (143.5, 16.59, -90), "U14": (148.89, 16.85, 0), "R38": (148.3, 22.3, 0), "C40": (145.95, 16.0, 90),
 }
 
 

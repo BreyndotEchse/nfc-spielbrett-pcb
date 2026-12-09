@@ -8,7 +8,7 @@
 		(title "Spielerbrett 4x4")
 		(date "2026-11-08")
 		(rev "v0.1")
-		(comment 1 "CLRC663 + 16 Spulen, ESP32-C3 (ESP-NOW), 36 SK6812, 3 Addon-Ports (I2C)")
+		(comment 1 "CLRC663 + 16 Spulen, ESP32-C3 (ESP-NOW), 36 SK6812, 2 Addon-Ports (I2C)")
 		(comment 2 "Anpassnetzwerk (L1/L2, C16-C23, R6-R11): Startwerte, nach Spulenmessung abstimmen")
 		(comment 3 "L11-L19: Leiterbahnspule D24 N5 (tools/nfc_coil_gen.py), ca. 0,75-0,9 uH")
 	)
@@ -12019,10 +12019,6 @@
 		(uuid "6ccd8bff-a3c1-458d-844c-6a65edbbb85f")
 	)
 	(no_connect
-		(at 624.84 580.39)
-		(uuid "6d63d1c1-2554-4d1f-b068-bc635180b7c1")
-	)
-	(no_connect
 		(at 763.27 454.66)
 		(uuid "7d82314b-dead-4648-b8e5-c536f4d6181f")
 	)
@@ -15560,28 +15556,6 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 567.69 581.66 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "03a90453-91bb-416f-b206-de7174100073")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 567.69 581.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
 		(at 190.5 717.55 270)
 		(effects
 			(font
@@ -15636,28 +15610,6 @@
 		(uuid "0558c104-e5a4-465d-9e8b-078514f4a310")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 128.27 532.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "I2C_SCL"
-		(shape bidirectional)
-		(at 430.53 577.85 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "05e50c86-025b-4b9c-9f4b-dee122af2b64")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 430.53 577.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17186,28 +17138,6 @@
 			)
 		)
 	)
-	(global_label "PORT3_5V"
-		(shape bidirectional)
-		(at 612.14 565.15 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1de58751-b754-4607-9ad4-3a5b3e9e2a1b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 612.14 565.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "GATE13"
 		(shape bidirectional)
 		(at 323.85 240.03 180)
@@ -17758,28 +17688,6 @@
 			)
 		)
 	)
-	(global_label "ADDON_INT"
-		(shape bidirectional)
-		(at 430.53 580.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "29176fec-f062-4b0c-873e-b62804b7d9ea")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 430.53 580.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "SRC12"
 		(shape bidirectional)
 		(at 670.56 321.31 90)
@@ -17814,28 +17722,6 @@
 		(uuid "2995462b-afc0-4f06-a405-8a4c670c15cf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 179.07 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PORT3_5V"
-		(shape bidirectional)
-		(at 567.69 574.04 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2998be9b-68ef-4b51-991d-37ac6269f28e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 567.69 574.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18638,7 +18524,7 @@
 			)
 		)
 	)
-	(global_label "PORT2_EN"
+	(global_label "PORT1_EN"
 		(shape bidirectional)
 		(at 534.67 535.94 0)
 		(effects
@@ -19442,28 +19328,6 @@
 		(uuid "40a7970f-7d57-43b6-8c11-4f50196bc791")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 62.23 158.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "I2C_SCL"
-		(shape bidirectional)
-		(at 599.44 580.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "417301bd-e4fa-4dc0-8979-70f6c1dfdae7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 599.44 580.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22554,28 +22418,6 @@
 			)
 		)
 	)
-	(global_label "I2C_SDA"
-		(shape bidirectional)
-		(at 430.53 575.31 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6bb17e26-0418-4e30-a112-251081c45409")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 430.53 575.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "GATE11"
 		(shape bidirectional)
 		(at 247.65 240.03 180)
@@ -22610,28 +22452,6 @@
 		(uuid "6c2d36cf-69c5-4841-b00f-54493f988c07")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 440.69 452.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PORT3_5V"
-		(shape bidirectional)
-		(at 477.52 586.74 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6c683192-5bc4-4dda-bdec-26b94710d8df")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 586.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22874,28 +22694,6 @@
 		(uuid "7015ff29-a29f-4889-a608-df7dbfa7907c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 54.61 394.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 430.53 572.77 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "706febd4-9899-4fb0-a78e-976ef2f3a20a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 430.53 572.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25216,28 +25014,6 @@
 			)
 		)
 	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 480.06 586.74 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "91eb9cd3-edfb-4fbf-8dfc-a62bc301afd5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 480.06 586.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "SW12"
 		(shape bidirectional)
 		(at 670.56 379.73 90)
@@ -25800,28 +25576,6 @@
 		(uuid "97d27993-735a-4b7f-a248-73b2d309aa4b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 671.83 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 612.14 590.55 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "97f3f044-89a6-49eb-822b-5c4953d3e71d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 612.14 590.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26922,28 +26676,6 @@
 		(uuid "ab4d8693-db05-40d7-9a95-7bccd8594c50")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 342.9 494.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 524.51 581.66 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ab513b3e-5b41-4997-87e5-4aadafc1f64a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 524.51 581.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28736,27 +28468,9 @@
 			)
 		)
 	)
-	(global_label "PORT3_EN"
-		(shape bidirectional)
-		(at 534.67 538.48 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c5f73a44-ae10-4371-b715-649795b7b5c3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 534.67 538.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(no_connect
+		(at 534.67 538.48)
+		(uuid "e9b81b97-aa66-4686-ae53-938cd0396541")
 	)
 	(global_label "SRC13"
 		(shape bidirectional)
@@ -29044,28 +28758,6 @@
 			)
 		)
 	)
-	(global_label "PORT3_5V"
-		(shape bidirectional)
-		(at 430.53 582.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ca6b8cd1-716d-4952-a9ce-78e107c401fb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 430.53 582.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "GATE11"
 		(shape bidirectional)
 		(at 405.13 140.97 90)
@@ -29330,7 +29022,7 @@
 			)
 		)
 	)
-	(global_label "PORT1_EN"
+	(global_label "PORT2_EN"
 		(shape bidirectional)
 		(at 534.67 533.4 0)
 		(effects
@@ -29936,28 +29628,6 @@
 		(uuid "da8f3da3-49bc-4002-83bc-45d5687fb7a0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 786.13 439.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "I2C_SDA"
-		(shape bidirectional)
-		(at 599.44 575.31 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "daae4e89-625c-443a-b75a-110c2a350be8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 599.44 575.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30936,28 +30606,6 @@
 			)
 		)
 	)
-	(global_label "PORT3_ISET"
-		(shape bidirectional)
-		(at 482.6 586.74 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "e4d1d800-a376-4a4d-8780-85ea369b5c33")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 482.6 586.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "PROG"
 		(shape bidirectional)
 		(at 392.43 406.4 90)
@@ -31014,28 +30662,6 @@
 		(uuid "e6621485-57db-497e-a52e-00fa8b723411")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 52.07 452.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PORT3_EN"
-		(shape bidirectional)
-		(at 482.6 568.96 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e67ff70e-ed2e-47a6-857a-85740ff4f8a7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 482.6 568.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31256,28 +30882,6 @@
 		(uuid "e8dafa41-6512-409c-89cc-f6de8927c5b4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 480.06 497.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "ADDON_INT"
-		(shape bidirectional)
-		(at 624.84 575.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e8fd908e-f407-49d8-8be8-ac90703e82e4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 624.84 575.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31662,28 +31266,6 @@
 			)
 		)
 	)
-	(global_label "PORT3_ISET"
-		(shape bidirectional)
-		(at 524.51 574.04 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ee9b56ac-1ee5-4d77-bdbe-8a399eaefb3e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 524.51 574.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "ANT_SEL10"
 		(shape bidirectional)
 		(at 367.03 121.92 90)
@@ -31706,7 +31288,7 @@
 			)
 		)
 	)
-	(global_label "ANT_SEL15"
+	(global_label "ANT_SEL13"
 		(shape bidirectional)
 		(at 490.22 541.02 0)
 		(effects
@@ -31806,28 +31388,6 @@
 		(uuid "f03fb7a3-15fd-440e-bdaa-efdfabdd121b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 62.23 212.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "+5V"
-		(shape bidirectional)
-		(at 477.52 568.96 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f0bf6485-6bb3-4184-afe9-864d189a7321")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 568.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32300,7 +31860,7 @@
 			)
 		)
 	)
-	(global_label "ANT_SEL13"
+	(global_label "ANT_SEL15"
 		(shape bidirectional)
 		(at 490.22 535.94 0)
 		(effects
@@ -34073,116 +33633,6 @@
 			(project "spieler_4x4"
 				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
 					(reference "R316")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x05")
-		(at 435.61 577.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "07c9a1cd-ffb8-5692-a003-646a4b5248b1")
-		(property "Reference" "J8"
-			(at 435.61 565.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Addon3"
-			(at 435.61 591.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "spielbrett:HC-CX-FH254-1x5PW-4040B-E"
-			(at 435.61 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 435.61 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 435.61 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C56314418"
-			(at 435.61 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "HC-CX-FH254-1x5PW-4040B-E"
-			(at 435.61 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c297bc6a-36e5-4910-8019-693aa7932d34")
-		)
-		(pin "2"
-			(uuid "f1e92f1c-b942-4164-b651-54f4bed1b9f5")
-		)
-		(pin "3"
-			(uuid "32856bef-10ad-48c6-b2e1-9e6e4e886e4f")
-		)
-		(pin "4"
-			(uuid "6bdf9da5-2d2f-4140-989c-5201594de16d")
-		)
-		(pin "5"
-			(uuid "ca57f299-9bbe-4865-be3c-372646f8dce0")
-		)
-		(instances
-			(project "spieler_4x4"
-				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
-					(reference "J8")
 					(unit 1)
 				)
 			)
@@ -36670,107 +36120,6 @@
 			(project "spieler_4x4"
 				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
 					(reference "D6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 524.51 577.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1f3106b6-be9e-5d59-8888-c3691580eec8")
-		(property "Reference" "R39"
-			(at 524.51 565.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "13k"
-			(at 524.51 591.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 524.51 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 524.51 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 524.51 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22797"
-			(at 524.51 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1302T5E"
-			(at 524.51 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5ab385fe-2d86-453d-89e2-1fa085fa9fc8")
-		)
-		(pin "2"
-			(uuid "e8045d69-9f80-42a9-bb45-e3d87abd71d9")
-		)
-		(instances
-			(project "spieler_4x4"
-				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
-					(reference "R39")
 					(unit 1)
 				)
 			)
@@ -40468,119 +39817,6 @@
 			(project "spieler_4x4"
 				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
 					(reference "C40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Power_Protection:SRV05-4")
-		(at 612.14 577.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "41f9fb98-79c5-5f63-a49c-a3ea564665f7")
-		(property "Reference" "U18"
-			(at 612.14 565.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SRV05-4"
-			(at 612.14 591.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 612.14 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 612.14 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 612.14 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5180248"
-			(at 612.14 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SRV05-4-ES"
-			(at 612.14 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "82987106-c8e6-489e-a419-270d74c0e119")
-		)
-		(pin "2"
-			(uuid "93196acc-aa4b-43d5-a8a6-4c75309fe3bc")
-		)
-		(pin "3"
-			(uuid "f2c31862-5779-4752-babb-c4df8a6b059c")
-		)
-		(pin "4"
-			(uuid "68c6df18-5ba7-4133-a05f-c8a8837d8b39")
-		)
-		(pin "5"
-			(uuid "b92a3c3a-0f50-449e-a150-f5250e205239")
-		)
-		(pin "6"
-			(uuid "dae52602-b666-4880-820a-a2feb2a6f2a2")
-		)
-		(instances
-			(project "spieler_4x4"
-				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
-					(reference "U18")
 					(unit 1)
 				)
 			)
@@ -51878,116 +51114,6 @@
 		)
 	)
 	(symbol
-		(lib_id "spielbrett:SY6280AAC")
-		(at 480.06 577.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a199965c-6010-5a58-9d8b-dc576d3a6337")
-		(property "Reference" "U15"
-			(at 480.06 565.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SY6280AAC"
-			(at 480.06 591.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 480.06 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 480.06 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 480.06 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C55136"
-			(at 480.06 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SY6280AAC"
-			(at 480.06 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9f099d85-0600-47c1-8e17-9ecd471da691")
-		)
-		(pin "2"
-			(uuid "481856b5-91eb-4cf3-8753-06fffecf4c64")
-		)
-		(pin "3"
-			(uuid "e90de790-42df-4340-8a1d-cd3f7de04a65")
-		)
-		(pin "4"
-			(uuid "fae98e04-b6f9-4951-a7eb-1b42ba573387")
-		)
-		(pin "5"
-			(uuid "c3f6a483-f296-4a1a-88ab-716618d823ff")
-		)
-		(instances
-			(project "spieler_4x4"
-				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
-					(reference "U15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 83.82 452.12 0)
 		(unit 1)
@@ -54605,107 +53731,6 @@
 			(project "spieler_4x4"
 				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
 					(reference "U10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 567.69 577.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b38e0536-421b-5505-992d-a49773b0075b")
-		(property "Reference" "C41"
-			(at 567.69 565.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1uF"
-			(at 567.69 591.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 567.69 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 567.69 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 567.69 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C15849"
-			(at 567.69 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL10A105KB8NNNC"
-			(at 567.69 577.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "940cc7f1-ec9e-4eb8-87ae-b58b1a88158f")
-		)
-		(pin "2"
-			(uuid "1af08782-e678-483c-98ce-671303ceaa67")
-		)
-		(instances
-			(project "spieler_4x4"
-				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
-					(reference "C41")
 					(unit 1)
 				)
 			)

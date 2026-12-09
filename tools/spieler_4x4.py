@@ -15,12 +15,12 @@ NRST-Kondensator C5 und die Status-LED (D1, R1). Neu dazu kommen:
   * U4 (AP2114H) macht aus VSW 3,3 V, U8 (TPS61023) 5 V fuer LEDs und Addons (abschaltbar, BOOST_EN).
   * U19 ESP32-C3-MINI-1 statt STM32; Verbindung zum Master per Funk (ESP-NOW).
   * U10-U12 74HC595 am SPI des CLRC663 fuer ANT_SEL1-16 und Schaltausgaenge (RC_PDOWN, BOOST_EN,
-    LED_EN, PORT1-3_EN). Beim Einschalten sind die Ausgaenge zufaellig, das ist harmlos: der
+    LED_EN, PORT1-2_EN). Beim Einschalten sind die Ausgaenge zufaellig, das ist harmlos: der
     CLRC663 sendet erst nach der Konfiguration, die Anschluesse sind strombegrenzt.
   * 36 SK6812MINI-E (D101-D136, rueckwaerts bestueckt, leuchten durch die Platine), eine Kette:
     16 Feld-LEDs, 10 Lebensleiste, 10 Manaleiste. U9 hebt die Daten auf 5 V.
-  * Drei Addon-Anschluesse J6-J8 (HC-CX 5-polig, Zielkontakte): 1 GND, 2 SDA, 3 SCL, 4 INT,
-    5 +5 V ueber U13-U15 (SY6280, 0,5 A Strombegrenzung, einzeln schaltbar), ESD U16-U18.
+  * Zwei Addon-Anschluesse J6/J7 (HC-CX 5-polig, Zielkontakte): 1 GND, 2 SDA, 3 SCL, 4 INT,
+    5 +5 V ueber U13/U14 (SY6280, 0,5 A Strombegrenzung, einzeln schaltbar), ESD U16/U17.
 
 GPIO (U19): IO0 VBAT_ADC, IO1 BTN_SENSE, IO2 SPI_NSS, IO3 PWR_HOLD, IO4 I2C_SDA, IO5 RC_IRQ,
 IO6 SPI_SCK, IO7 SPI_MOSI, IO8 I2C_SCL, IO9 ADDON_INT, IO10 SPI_MISO, IO18/19 USB D-/D+,
@@ -184,7 +184,7 @@ def teile():
     # Schieberegister (Kette U10 -> U11 -> U12)
     sr = [("U10", "SPI_MOSI", "SR_Q1", [f"ANT_SEL{i}" for i in range(1, 9)]),
           ("U11", "SR_Q1", "SR_Q2", [f"ANT_SEL{i}" for i in range(9, 17)]),
-          ("U12", "SR_Q2", None, ["RC_PDOWN", "BOOST_EN", "LED_EN", "PORT1_EN", "PORT2_EN", "PORT3_EN", None, None])]
+          ("U12", "SR_Q2", None, ["RC_PDOWN", "BOOST_EN", "LED_EN", "PORT1_EN", "PORT2_EN", None, None, None])]
     for ref, ser, qh2, outs in sr:
         pins = {"8": "GND", "16": "+3V3", "10": "+3V3", "13": "GND", "11": "SPI_SCK", "12": "SR_LATCH", "14": ser}
         if qh2:
@@ -197,8 +197,7 @@ def teile():
     neu(*c("C37", "100nF", C100N, p(), "+3V3", "GND"))
     neu(*c("C38", "100nF", C100N, p(), "+3V3", "GND"))
     # Addon-Anschluesse
-    for i, (j, u, e, rs, cc) in enumerate((("J6", "U13", "U16", "R37", "C39"), ("J7", "U14", "U17", "R38", "C40"),
-                                           ("J8", "U15", "U18", "R39", "C41")), 1):
+    for i, (j, u, e, rs, cc) in enumerate((("J6", "U13", "U16", "R37", "C39"), ("J7", "U14", "U17", "R38", "C40")), 1):
         v = f"PORT{i}_5V"
         neu(j, "Connector_Generic:Conn_01x05", f"Addon{i}", *PORT, p(),
             {"1": "GND", "2": "I2C_SDA", "3": "I2C_SCL", "4": "ADDON_INT", "5": v})
@@ -416,7 +415,7 @@ def main():
     s = s.replace('(project "spielbrett_4x4"', f'(project "{NAME}"')
     s = s.replace('(paper "A1")', '(paper "A0")')
     s = s.replace('(title "Spielbrett-Modul 4x4")', '(title "Spielerbrett 4x4")')
-    s = re.sub(r'(\(comment\s+1\s+)"[^"]*"', r'\1"CLRC663 + 16 Spulen, ESP32-C3 (ESP-NOW), 36 SK6812, 3 Addon-Ports (I2C)"', s, count=1)
+    s = re.sub(r'(\(comment\s+1\s+)"[^"]*"', r'\1"CLRC663 + 16 Spulen, ESP32-C3 (ESP-NOW), 36 SK6812, 2 Addon-Ports (I2C)"', s, count=1)
     s = re.sub(r'(\(comment\s+4\s+)"[^"]*"', r'\1"Erzeugt von tools/spieler_4x4.py aus spielbrett_4x4.kicad_sch"', s, count=1)
     libs, body = neue_teile(root, set(lib_symbols_der_datei(s)))
     a = s.index("\t(lib_symbols")
