@@ -42107,7 +42107,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 260.35 466.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42150,7 +42150,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C25804"
 			(at 260.35 452.12 0)
 			(hide yes)
 			(show_name no)
@@ -42161,7 +42161,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 260.35 452.12 0)
 			(hide yes)
 			(show_name no)
@@ -49010,6 +49010,151 @@
 				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
 					(reference "D7")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 193.04 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0481d9d3-0848-437b-b9a5-37f843317d21")
+		(property "Reference" "D9"
+			(at 193.04 463.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS34"
+			(at 193.04 475.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMA"
+			(at 193.04 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 193.04 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8678"
+			(at 193.04 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SS34"
+			(at 193.04 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a96ae6db-119a-482a-9c2a-48c6651ba0f3")
+		)
+		(pin "2"
+			(uuid "afcce298-4402-4473-ba0c-d93b63d34b90")
+		)
+		(instances
+			(project "spieler_4x4"
+				(path "/7f60a0a4-340c-4ead-ba77-87e7787f9c6f"
+					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+(global_label "VSYS"
+		(shape bidirectional)
+		(at 189.23 469.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "201a589e-3d37-4f01-9132-5c8aa03de65f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 189.23 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+(global_label "VBAT"
+		(shape bidirectional)
+		(at 196.85 469.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2d83dc32-8138-4760-8b4a-b85b100a9895")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 196.85 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)
